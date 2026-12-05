@@ -1,5 +1,7 @@
 # Cloud Computing, Fall 2025 Semester
 
+> Apple Silicon Mac과 Ubuntu 26.04 LTS의 [1~14주차 실행 기록 및 트러블슈팅](apple-silicon/README.md)
+
 This repository contains the source code, scripts, and documentation for a Cloud Computing learning project, developed in Ubuntu Linux using command-line tools and cloud platforms. The project is structured as a series of weekly labs to build foundational skills in cloud concepts and deployment. Git and GitHub usage begins from Week 03 for version control and repository management.
 
 ## Project Overview

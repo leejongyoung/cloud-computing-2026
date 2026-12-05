@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: cloud-course
+    type: file
+    options:
+      path: /opt/cloud-dashboards

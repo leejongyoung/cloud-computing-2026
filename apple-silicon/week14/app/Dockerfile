@@ -1,0 +1,8 @@
+FROM python:3.14-slim
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py ./
+USER 65532:65532
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--threads", "4", "app:app"]
