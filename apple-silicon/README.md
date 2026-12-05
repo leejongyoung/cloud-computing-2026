@@ -4,6 +4,8 @@ Apple Silicon Mac의 OrbStack에서 Ubuntu 26.04.1 LTS ARM64로 실행한 기록
 
 시험 대비 슬라이드는 주차별 핵심 개념, 실행 결과, 연습 문제 8개와 해설을 담았다. [클라우드 컴퓨팅 시험 대비 PPTX](cloud-computing-exam-review.pptx)
 
+실습 명령어 슬라이드는 Mac과 Ubuntu에서 실행할 명령을 복사 가능한 블록으로 묶고, 성공 기준과 오류 진단 명령을 함께 담았다. [클라우드 컴퓨팅 실습 명령어 PPTX](cloud-computing-lab-commands.pptx)
+
 | 주차 | 실습과 확인 결과 |
 | --- | --- |
 | [01](week01.md) | 오리엔테이션과 공통 Ubuntu 환경 |
