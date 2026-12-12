@@ -10,7 +10,7 @@
 Vagrant.configure("2") do |config|
   config.vm.box = "wesdemos/arch-arm"
   config.vm.box_architecture = "arm64"
-  config.vm.network "forwarded_port", guest: 22, host: 2221
+  config.vm.network "forwarded_port", guest: 22, host: 2221, host_ip: "127.0.0.1"
   config.vm.provision "shell", inline: <<-SHELL
     echo "Hello~ IaaS: Provisioned!" >> /home/vagrant/hello.txt
     # Arch는 부분 업그레이드를 지원하지 않으므로 -Syu로 전체 동기화 후 설치한다.

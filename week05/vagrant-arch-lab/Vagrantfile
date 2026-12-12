@@ -1,7 +1,7 @@
 # x86(amd64) 용. Apple Silicon은 Vagrantfile.arm64를 사용한다(week05/README.md).
 Vagrant.configure("2") do |config|
   config.vm.box = "dreamscapes/archlinux"
-  config.vm.network "forwarded_port", guest: 22, host: 2221
+  config.vm.network "forwarded_port", guest: 22, host: 2221, host_ip: "127.0.0.1"
   config.vm.provision "shell", inline: <<-SHELL
     echo "Hello~ IaaS: Provisioned!" >> /home/vagrant/hello.txt
     sudo pacman -Sy --noconfirm nano
