@@ -1,5 +1,7 @@
 # 9주차 · 클라우드 스토리지
 
+[목차](README.md) · [← 8주차](week08.md) · [10주차 →](week10.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week09.pdf` · 실습 기록: [apple-silicon/week09.md](../apple-silicon/week09.md)
 
 ## 스토리지 배치 모델

@@ -1,5 +1,7 @@
 # 12주차 · 분산 시스템과 마이크로서비스
 
+[목차](README.md) · [← 11주차](week11.md) · [13주차 →](week13.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week12.pdf` · 실습 기록: [apple-silicon/week12.md](../apple-silicon/week12.md)
 
 ## 1. 분산 시스템 기초

@@ -1,5 +1,7 @@
 # 5주차 · 가상화
 
+[목차](README.md) · [← 4주차](week04.md) · [6주차 →](week06.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week05.pdf` · 실습 기록: [apple-silicon/week05.md](../apple-silicon/week05.md)
 
 ## 개념과 역사

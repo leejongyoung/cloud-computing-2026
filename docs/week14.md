@@ -1,5 +1,7 @@
 # 14주차 · Flask 배포와 관측 (통합 실습)
 
+[목차](README.md) · [← 13주차](week13.md) · – · [시험 대비 요약](exam-review.md)
+
 14주차는 I-Class 교안이 아니라 강의 저장소의 실습 자료(`week14/week14-lab.md`)가 출처다. 실행 기록은 [apple-silicon/week14.md](../apple-silicon/week14.md).
 
 ## 무엇을 하는가

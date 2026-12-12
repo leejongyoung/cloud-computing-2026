@@ -1,5 +1,7 @@
 # 1주차 · 클라우드 컴퓨팅 개요
 
+[목차](README.md) · – · [2주차 →](week02.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week01.pdf` · 실습 기록: [apple-silicon/week01.md](../apple-silicon/week01.md)
 
 ## 핵심 정리

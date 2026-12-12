@@ -1,5 +1,7 @@
 # 11주차 · 서버리스 컴퓨팅과 FaaS
 
+[목차](README.md) · [← 10주차](week10.md) · [12주차 →](week12.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week11.pdf` · 실습 기록: [apple-silicon/week11.md](../apple-silicon/week11.md)
 
 ## 서버리스란

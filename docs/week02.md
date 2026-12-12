@@ -1,5 +1,7 @@
 # 2주차 · 클라우드 서비스 모델
 
+[목차](README.md) · [← 1주차](week01.md) · [3주차 →](week03.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week02.pdf` · 실습 기록: [apple-silicon/week02.md](../apple-silicon/week02.md)
 
 서비스 모델은 IT 자원을 서비스(aaS)로 제공하는 방식이다. 1주차의 3가지(IaaS·PaaS·SaaS)에 **FaaS**와 **CaaS**가 더해진다.

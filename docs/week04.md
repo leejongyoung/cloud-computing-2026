@@ -1,5 +1,7 @@
 # 4주차 · 데이터센터와 클라우드 아키텍처
 
+[목차](README.md) · [← 3주차](week03.md) · [5주차 →](week05.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week04.pdf` · 실습 기록: [apple-silicon/week04.md](../apple-silicon/week04.md)
 
 ## 데이터센터란

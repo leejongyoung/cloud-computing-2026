@@ -1,5 +1,7 @@
 # 7주차 · Docker Compose와 Kubernetes
 
+[목차](README.md) · [← 6주차](week06.md) · [8주차 →](week08.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week07.pdf` · 실습 기록: [apple-silicon/week07.md](../apple-silicon/week07.md)
 
 ## Docker Compose

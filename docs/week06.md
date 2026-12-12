@@ -1,5 +1,7 @@
 # 6주차 · 컨테이너와 Docker
 
+[목차](README.md) · [← 5주차](week05.md) · [7주차 →](week07.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week06.pdf` · 실습 기록: [apple-silicon/week06.md](../apple-silicon/week06.md)
 
 ## 컨테이너 개요

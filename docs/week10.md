@@ -1,5 +1,7 @@
 # 10주차 · 클라우드 네트워킹과 보안
 
+[목차](README.md) · [← 9주차](week09.md) · [11주차 →](week11.md) · [시험 대비 요약](exam-review.md)
+
 > 교안: `week10.pdf` · 실습 기록: [apple-silicon/week10.md](../apple-silicon/week10.md)
 
 ## VPC (Virtual Private Cloud)
