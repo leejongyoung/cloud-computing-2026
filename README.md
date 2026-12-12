@@ -143,7 +143,7 @@ This repository contains the source code, scripts, and documentation for a Cloud
    - **Virtual Machine Lifecycle**: Creation, deployment, migration, snapshotting, backup and recovery.
    - **Performance Considerations**: Overhead analysis, optimization techniques, resource contention.
 
-2. **Hands-on Lab: Inline Vagrant Provisioning with Arch Linux**:
+2. **Hands-on Lab: Inline Vagrant Provisioning with Arch Linux** (x86: `Vagrantfile`, Apple Silicon: `Vagrantfile.arm64`, see [week05/README.md](week05/README.md)):
    - **Simple VM Configuration**: Used streamlined Vagrant setup with inline provisioning.
    - **Configuration Features**:
      ```ruby
