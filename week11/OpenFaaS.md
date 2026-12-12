@@ -188,14 +188,14 @@ cd ~/openfaas-lab
 
 ```bash
 # 사용 가능한 Node.js 템플릿 다운로드
-faas-cli template store pull node18
+faas-cli template store pull node22
 ```
 
 ### 7-3: 함수 생성
 
 ```bash
 # Node.js 함수 생성
-faas-cli new --lang node18 hello-node
+faas-cli new --lang node22 hello-node
 
 # 생성된 파일 확인
 ls -la
@@ -267,7 +267,7 @@ provider:
 
 functions:
   hello-node:
-    lang: node18
+    lang: node22
     handler: ./hello-node
     image: [your-dockerhub-username]/hello-node:latest
 ```
@@ -287,7 +287,7 @@ provider:
 
 functions:
   hello-node:
-    lang: node18
+    lang: node22
     handler: ./hello-node
     image: hello-node:latest
     imagePullPolicy: IfNotPresent
@@ -414,7 +414,7 @@ curl -s http://127.0.0.1:8080/function/hello-node \
 
 ```bash
 # 계산기 함수 생성
-faas-cli new --lang node18 calculator
+faas-cli new --lang node22 calculator
 ```
 
 ### 12-2: handler.js 작성

@@ -55,14 +55,14 @@ docker run -d \
   --name app-server \
   --network cloud-network \
   -e API_PORT=5000 \
-  python:3.9-alpine sleep 1000
+  python:3.13-alpine sleep 1000
 
 # 데이터베이스 계층 컨테이너 (프라이빗 서브넷)
 docker run -d \
   --name db-server \
   --network cloud-network \
   -e MYSQL_ROOT_PASSWORD=password \
-  mysql:5.7
+  mysql:8.4
 ```
 
 **Step 3: 컨테이너 상태 확인**
@@ -104,7 +104,7 @@ docker run -d \
   --name isolated-db \
   --network isolated-network \
   -e MYSQL_ROOT_PASSWORD=secret \
-  mysql:5.7
+  mysql:8.4
 
 # cloud-network에서 isolated-network로의 통신 불가
 docker exec web-server ping -c 2 isolated-db

@@ -213,7 +213,7 @@ mkdir openfaas-functions
 cd openfaas-functions
 
 # 새로운 함수 생성 (Node.js 템플릿 사용)
-faas-cli new hello-node --lang node18
+faas-cli new hello-node --lang node22
 
 # 생성된 파일 확인
 ls -la
@@ -256,7 +256,7 @@ provider:
 
 functions:
   hello-node:
-    lang: node18
+    lang: node22
     handler: ./hello-node
     image: inhadeepblue/hello-node:latest
 ```
@@ -288,7 +288,7 @@ provider:
 
 functions:
   hello-node:
-    lang: node18
+    lang: node22
     handler: ./hello-node
     image: hello-node:latest
     skip_build: false
@@ -324,7 +324,7 @@ provider:
 
 functions:
   hello-node:
-    lang: node18
+    lang: node22
     handler: ./hello-node
     image: hello-node:latest
     skip_build: true
@@ -550,7 +550,7 @@ faas-cli version
 curl -sSL https://cli.openfaas.com | sudo sh
 
 # 다시 함수 생성
-faas-cli new hello-node --lang node18
+faas-cli new hello-node --lang node22
 ```
 
 ---

@@ -27,8 +27,11 @@ sudo systemctl status docker
 kubectl은 Kubernetes 클러스터와 상호작용하기 위한 명령행 도구입니다.
 
 ```bash
+# CPU 아키텍처 확인 (amd64 또는 arm64)
+ARCH=$(dpkg --print-architecture)
+
 # 최신 버전 다운로드
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/${ARCH}/kubectl"
 
 # 실행 권한 부여
 chmod +x kubectl
@@ -54,7 +57,8 @@ MiniKube는 로컬 환경에서 Kubernetes 클러스터를 실행하는 도구�
 
 ```bash
 # MiniKube 바이너리 다운로드
-curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+ARCH=$(dpkg --print-architecture)
+curl -Lo minikube "https://storage.googleapis.com/minikube/releases/latest/minikube-linux-${ARCH}"
 
 # 실행 권한 부여
 chmod +x minikube

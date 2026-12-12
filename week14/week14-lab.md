@@ -122,7 +122,7 @@ EOF
 
 ```bash
 cat > Dockerfile << 'EOF'
-FROM python:3.9-slim
+FROM python:3.14-slim
 
 WORKDIR /app
 
@@ -165,8 +165,6 @@ EOF
 
 ```bash
 cat > docker-compose.yml << 'EOF'
-version: '3.8'
-
 services:
   app:
     build: ./app
@@ -182,7 +180,7 @@ services:
       - app-net
 
   db:
-    image: postgres:13-alpine
+    image: postgres:17-alpine
     environment:
       POSTGRES_DB: myapp
       POSTGRES_USER: admin
@@ -237,13 +235,13 @@ EOF
 
 ```bash
 # Docker Compose로 모든 서비스 시작
-docker-compose up -d
+docker compose up -d
 
 # 서비스 상태 확인
-docker-compose ps
+docker compose ps
 
 # 로그 확인
-docker-compose logs app
+docker compose logs app
 ```
 
 ### 1-5. 애플리케이션 테스트
@@ -511,7 +509,7 @@ password: admin
 ```bash
 # Docker Compose 중지
 cd ~/week14-final-lab
-docker-compose down
+docker compose down
 
 # Kubernetes 리소스 삭제
 kubectl delete -f k8s-deployment.yaml

@@ -1,7 +1,5 @@
 # docker-compose.yml 파일 생성
 cat > docker-compose.yml << 'EOF'
-version: '3.8'
-
 services:
   # 웹 애플리케이션
   web:
@@ -17,7 +15,7 @@ services:
 
   # 데이터베이스
   db:
-    image: postgres:13
+    image: postgres:17-alpine
     environment:
       POSTGRES_DB: myapp
       POSTGRES_USER: admin
