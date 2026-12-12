@@ -1,0 +1,19 @@
+# Apple Silicon(arm64) 용 Vagrantfile. x86 용은 같은 폴더의 Vagrantfile이다.
+#
+#   VAGRANT_VAGRANTFILE=Vagrantfile.arm64 vagrant up --provider parallels
+#
+# arm64 Arch Linux 박스(wesdemos/arch-arm)는 Parallels용만 제공된다(Parallels Desktop Pro/Business 필요).
+# Parallels가 없으면 아래 박스와 provision 두 줄을 Ubuntu로 바꿔 같은 흐름을 연습한다.
+#   config.vm.box = "bento/ubuntu-24.04"      # virtualbox·parallels arm64 제공
+#   sudo apt-get install -y nano              # pacman 대신 apt 사용
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "wesdemos/arch-arm"
+  config.vm.box_architecture = "arm64"
+  config.vm.network "forwarded_port", guest: 22, host: 2221
+  config.vm.provision "shell", inline: <<-SHELL
+    echo "Hello~ IaaS: Provisioned!" >> /home/vagrant/hello.txt
+    # Arch는 부분 업그레이드를 지원하지 않으므로 -Syu로 전체 동기화 후 설치한다.
+    sudo pacman -Syu --noconfirm nano
+  SHELL
+end

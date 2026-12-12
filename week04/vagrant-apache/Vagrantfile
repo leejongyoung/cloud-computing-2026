@@ -1,5 +1,7 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
+#
+# x86(amd64) + VirtualBox 용. Apple Silicon은 Vagrantfile.arm64를 사용한다(week04/README.md).
 
 Vagrant.configure("2") do |config|
 

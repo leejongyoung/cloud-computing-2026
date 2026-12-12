@@ -1,0 +1,35 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Apple Silicon(arm64) 용 Vagrantfile. x86 용은 같은 폴더의 Vagrantfile이다.
+# 같은 bootstrap.sh와 html/을 그대로 쓰므로 파일 이름만 지정해 실행한다.
+#
+#   VAGRANT_VAGRANTFILE=Vagrantfile.arm64 vagrant up --provider virtualbox   # VirtualBox 7.1 이상
+#   VAGRANT_VAGRANTFILE=Vagrantfile.arm64 vagrant up --provider parallels    # Parallels Desktop Pro/Business + vagrant-parallels
+#
+# 박스는 arm64 아키텍처로 받는다(bento/ubuntu-24.04: virtualbox·parallels arm64 제공).
+
+Vagrant.configure("2") do |config|
+
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.box_architecture = "arm64"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "IaaS-WebServer"
+    vb.memory = "2048"
+    vb.cpus = 2
+    vb.customize ["modifyvm", :id, "--groups", "/Vagrant-Labs"]
+  end
+
+  config.vm.provider "parallels" do |prl|
+    prl.name = "IaaS-WebServer"
+    prl.memory = 2048
+    prl.cpus = 2
+  end
+
+  config.vm.network "forwarded_port", guest: 80, host: 8080, auto_correct: true
+  config.vm.network "private_network", ip: "192.168.33.10"
+  config.vm.hostname = "iaas-webserver"
+  config.vm.provision "shell", path: "bootstrap.sh"
+  config.vm.synced_folder ".", "/vagrant"
+end

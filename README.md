@@ -111,7 +111,7 @@ This repository contains the source code, scripts, and documentation for a Cloud
      - **Automated Provisioning**: Apache web server installation and configuration.
      - **Shared Folders**: Synchronization between host and guest systems.
    
-   - **Deployment Process**:
+   - **Deployment Process** (x86: `Vagrantfile`, Apple Silicon: `Vagrantfile.arm64`, see [week04/README.md](week04/README.md)):
      1. `vagrant up`: Launch and provision VM automatically.
      2. Access web server via `http://localhost:8080` or `http://192.168.33.10`.
      3. Verify deployment with custom HTML content.
