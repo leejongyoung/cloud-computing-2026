@@ -2,6 +2,8 @@
 
 Apple Silicon Mac의 OrbStack에서 Ubuntu 26.04.1 LTS ARM64로 실행한 기록이다. 강의 자료 기준은 [원본 커밋 f0b5457](https://github.com/leejongyoung/cloud_computing_2025/tree/f0b545753bfb6b034d1b710d455ce1024057869c)이다.
 
+이론 정리와 시험 대비 요약은 [docs/exam-review.md](../docs/exam-review.md)와 [주차별 정리](../README.md#주차별-정리)에 있다.
+
 시험 대비 슬라이드는 주차별 핵심 개념, 실행 결과, 연습 문제 8개와 해설을 담았다. [클라우드 컴퓨팅 시험 대비 PPTX](cloud-computing-exam-review.pptx)
 
 실습 명령어 슬라이드는 Mac과 Ubuntu에서 실행할 명령을 복사 가능한 블록으로 묶고, 성공 기준과 오류 진단 명령을 함께 담았다. [클라우드 컴퓨팅 실습 명령어 PPTX](cloud-computing-lab-commands.pptx)

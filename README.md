@@ -1,6 +1,8 @@
-# Cloud Computing, Fall 2025 Semester
+# Cloud Computing, Fall 2026 Semester
 
 > Apple Silicon Mac과 Ubuntu 26.04 LTS의 [1~14주차 실행 기록 및 트러블슈팅](apple-silicon/README.md)
+>
+> 교안을 한글로 정리한 [주차별 학습 노트](docs/)와 [시험 대비 요약](docs/exam-review.md)
 
 This repository contains the source code, scripts, and documentation for a Cloud Computing learning project, developed in Ubuntu Linux using command-line tools and cloud platforms. The project is structured as a series of weekly labs to build foundational skills in cloud concepts and deployment. Git and GitHub usage begins from Week 03 for version control and repository management.
 
@@ -366,7 +368,7 @@ This repository contains the source code, scripts, and documentation for a Cloud
          depends_on: [db]
        
        db:
-         image: postgres:13
+         image: postgres:17-alpine
          environment:
            POSTGRES_DB: myapp
            POSTGRES_USER: admin
@@ -416,7 +418,8 @@ This repository contains the source code, scripts, and documentation for a Cloud
    - **Installation Process**:
      - **kubectl Installation**:
        ```bash
-       curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+       ARCH=$(dpkg --print-architecture)   # amd64 or arm64
+       curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/${ARCH}/kubectl"
        chmod +x kubectl
        sudo mv kubectl /usr/local/bin/
        kubectl version --client
@@ -424,7 +427,7 @@ This repository contains the source code, scripts, and documentation for a Cloud
      
      - **MiniKube Installation**:
        ```bash
-       curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+       curl -Lo minikube "https://storage.googleapis.com/minikube/releases/latest/minikube-linux-${ARCH}"
        chmod +x minikube
        sudo mv minikube /usr/local/bin/
        minikube version
@@ -486,19 +489,104 @@ This repository contains the source code, scripts, and documentation for a Cloud
      - Verified Kubernetes concepts learned in theory through hands-on practice
      - Prepared foundation for production-grade orchestration concepts
 
+## Week 08: Midterm Exam
+### Objectives
+- Review Weeks 1-7: service and deployment models, data centers, virtualization, containers, Docker Compose, and Kubernetes.
+
+### Content
+- Midterm exam. See the [exam review notes](docs/exam-review.md) and [Week 08 checklist](docs/week08.md).
+
+## Week 09: Cloud Storage
+### Objectives
+- Compare public, private, hybrid, and community cloud storage.
+- Explain file, block, and object storage and their use cases.
+- Compare AWS S3, Azure Blob Storage, and Google Cloud Storage.
+- Apply backup (3-2-1, RTO/RPO), encryption, IAM, and lifecycle management practices.
+
+### Content
+1. **Theory: Cloud Storage** ([notes](docs/week09.md)):
+   - File storage (NFS/SMB, hierarchical), block storage (fixed-size blocks, low latency), object storage (data + metadata + ID, REST API, flat namespace).
+   - Service mapping: EFS/EBS/S3, Azure Files/Disks/Blob, Filestore/Persistent Disk/Cloud Storage.
+   - Backup: full, incremental, differential; 3-2-1 rule; RTO and RPO.
+   - Security: AES-256 (symmetric), RSA (asymmetric), encryption at rest and in transit, RBAC, MFA, least privilege.
+2. **Hands-on Lab: MinIO Object Storage** (`week09/storage.md`):
+   - Build the MinIO image from the official GitHub release binary (`week09/minio.Dockerfile`) because `quay.io/minio/minio` returns HTTP 401 and `dl.min.io` returns HTTP 410.
+   - Console and `mc` CLI: bucket creation, upload, download, metadata, versioning, backup mirror, and Python (boto3) S3 API access.
+
+## Week 10: Cloud Networking and Security
+### Objectives
+- Explain VPC structure and the difference between public and private subnets.
+- Compare Security Groups and Network ACLs.
+- Understand IAM, encryption, TLS handshake, and DDoS defense.
+
+### Content
+1. **Theory: Networking and Security** ([notes](docs/week10.md)):
+   - VPC: CIDR, subnets, route tables, Internet Gateway, NAT Gateway; 3-tier segmentation.
+   - Security Group (instance level, stateful, allow only) vs Network ACL (subnet level, stateless, allow and deny).
+   - IAM users, groups, roles, policies; MFA; temporary credentials.
+   - TLS handshake, symmetric vs asymmetric encryption; DDoS types (volumetric, protocol, application layer); defense in depth and zero trust.
+2. **Hands-on Lab: Docker Network Isolation** (`week10/networking.md`):
+   - Custom bridge networks, name-based container communication, and isolated networks.
+
+## Week 11: Serverless Computing and FaaS
+### Objectives
+- Explain serverless computing and FaaS and how they differ from traditional servers.
+- Understand event-driven architecture and cold start.
+- Practice function development and deployment with OpenFaaS.
+
+### Content
+1. **Theory: Serverless and FaaS** ([notes](docs/week11.md)):
+   - Event sources, event router, runtime, state store; synchronous vs asynchronous execution.
+   - Fan-out, fan-in, event sourcing, CQRS.
+   - Cold start causes and optimization; idempotency, retries, and dead-letter queues.
+2. **Hands-on Lab: OpenFaaS Practice I** (`week11/OpenFaaS.md`):
+   - Install OpenFaaS CE on Kubernetes, then build, deploy, and invoke a Node.js (`node22` template) function with `faas-cli`.
+
+## Week 12: Distributed Systems and Microservices
+### Objectives
+- Understand the CAP theorem, ACID vs BASE, and microservices design.
+- Learn service discovery, API Gateway, Service Mesh, SAGA, CQRS, and Event Sourcing.
+- Learn resilience patterns and observability.
+
+### Content
+1. **Theory: Distributed Systems and Microservices** ([notes](docs/week12.md)):
+   - CAP: CP vs AP systems; monolith vs microservices; synchronous vs asynchronous communication.
+   - Service discovery (client-side vs server-side), API Gateway (north-south) vs Service Mesh (east-west).
+   - SAGA (choreography vs orchestration), CQRS, Event Sourcing, Circuit Breaker (closed, open, half-open).
+   - Logs, metrics, and traces; Prometheus and Grafana.
+2. **Hands-on Lab: OpenFaaS Practice II** (`week12/OpenFaaS-v2.md`):
+   - Helm-based OpenFaaS setup and a calculator function.
+
+## Week 13: Final Project Preparation
+### Objectives
+- Integrate the concepts from all previous weeks into a cloud architecture design.
+
+### Content
+- Comprehensive review and architecture design checklist ([notes](docs/week13.md)). No separate lecture material.
+
+## Week 14: Final Lab - Flask Deployment and Monitoring
+### Objectives
+- Deploy a Flask application with PostgreSQL and Redis using Docker Compose and Kubernetes.
+- Collect metrics with Prometheus and visualize them with Grafana.
+
+### Content
+- Hands-on lab (`week14/week14-lab.md`): Docker Compose stack (Flask, PostgreSQL, Redis, Prometheus, Grafana), Kubernetes Deployment with readiness and liveness probes, and PromQL dashboards ([notes](docs/week14.md)).
+
 ---
 
 ## Technologies and Tools Used
 
 - **Version Control**: Git, GitHub
-- **Cloud Platforms**: Heroku (PaaS)
+- **Cloud Platforms**: Heroku (PaaS), OpenFaaS (FaaS)
 - **Virtualization**: VirtualBox, Vagrant
 - **Containers**: Docker, Docker Compose
 - **Orchestration**: Kubernetes, MiniKube, kubectl
 - **Operating Systems**: Ubuntu 24.04, Arch Linux
 - **Web Servers**: Apache, Nginx
+- **Storage**: MinIO (S3-compatible object storage)
 - **Databases**: PostgreSQL
 - **Caching**: Redis
+- **Monitoring**: Prometheus, Grafana
 - **Programming**: Python (Flask), Shell scripting
 
 ## Learning Path Summary
@@ -509,3 +597,6 @@ This repository contains the source code, scripts, and documentation for a Cloud
 4. **Week 6**: Container technology and Docker fundamentals
 5. **Week 7**: Multi-container apps and Kubernetes orchestration
 6. **Week 8**: Midterm Exam
+7. **Weeks 9-10**: Cloud storage, networking, and security
+8. **Weeks 11-12**: Serverless (FaaS), distributed systems, and microservices
+9. **Weeks 13-14**: Final project preparation and integrated lab (Flask, Prometheus, Grafana)
