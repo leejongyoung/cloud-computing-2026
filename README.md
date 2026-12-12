@@ -35,6 +35,12 @@ Source code, lab scripts, and study notes for a university Cloud Computing cours
 
 Week 8 is the midterm. Week 13 has no separate lecture material; Week 14 comes from the course repository's lab guide.
 
+## Lesson videos
+
+[Week 9](videos/week09.mp4) · [Week 10](videos/week10.mp4) · [Week 11](videos/week11.mp4) · [Week 12](videos/week12.mp4) · [Week 13](videos/week13.mp4) · [Week 14](videos/week14.mp4)
+
+See the [video index](videos/README.md) for topics, runtimes, and Korean SRT subtitles.
+
 ## x86 and Apple Silicon
 
 | | x86 (amd64) | Apple Silicon (arm64) |
@@ -58,6 +64,7 @@ Week 8 is the midterm. Week 13 has no separate lecture material; Week 14 comes f
 README.md / README.ko.md   overview (English / Korean)
 docs/                      study notes, exam review, English overview
 apple-silicon/             Apple Silicon (OrbStack + Ubuntu 26.04) lab records and scripts
+videos/                    Korean lesson videos and subtitles for weeks 9–14
 week03/ ... week14/        original lab files and guides
 ```
 

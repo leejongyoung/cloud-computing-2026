@@ -35,6 +35,12 @@
 
 8주차는 중간고사다. 13주차는 별도 교안이 없고, 14주차는 강의 저장소의 실습 가이드가 출처다.
 
+## 주차별 설명 영상
+
+[9주차](videos/week09.mp4) · [10주차](videos/week10.mp4) · [11주차](videos/week11.mp4) · [12주차](videos/week12.mp4) · [13주차](videos/week13.mp4) · [14주차](videos/week14.mp4)
+
+[영상 목록](videos/README.md)에 주제, 재생 시간, 한국어 SRT 자막을 정리했다.
+
 ## x86과 Apple Silicon
 
 | | x86 (amd64) | Apple Silicon (arm64) |
@@ -58,6 +64,7 @@
 README.md / README.ko.md   개요 (영어 / 한국어)
 docs/                      학습 노트, 시험 대비 요약, 영문 개요
 apple-silicon/             Apple Silicon(OrbStack + Ubuntu 26.04) 실습 기록·스크립트
+videos/                    9~14주차 한국어 설명 영상과 자막
 week03/ ... week14/        원본 실습 파일과 가이드
 ```
 
