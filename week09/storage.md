@@ -26,6 +26,9 @@ mkdir -p ~/week09/downloaded_files
 # week09 디렉토리에서 실행
 cd ~/week09
 
+# MinIO 이미지 빌드 (공식 GitHub 릴리스 바이너리 + SHA-256 검증, amd64/arm64 자동 선택)
+docker build -t minio-local -f minio.Dockerfile .
+
 # MinIO 서버 실행 (데이터는 ~/week09/minio_data에 저장)
 docker run -d \
   -p 9000:9000 \
@@ -34,7 +37,7 @@ docker run -d \
   -v ~/week09/minio_data:/data \
   -e "MINIO_ROOT_USER=admin" \
   -e "MINIO_ROOT_PASSWORD=password123" \
-  quay.io/minio/minio server /data --console-address ":9090"
+  minio-local server /data --console-address ":9090"
 
 # MinIO 서버 상태 확인
 docker ps | grep minio
@@ -191,8 +194,14 @@ MinIO CLI(mc 명령어)를 사용하여 프로그래매틱한 방식으로 오�
 # week09 디렉토리로 이동
 cd ~/week09
 
-# MinIO CLI (mc) 다운로드
-curl -o mc https://dl.min.io/client/mc/release/linux-amd64/mc
+# MinIO CLI (mc) 다운로드 (CPU 아키텍처 자동 선택: amd64 또는 arm64)
+MC_RELEASE=RELEASE.2025-08-13T08-35-41Z
+ARCH=$(dpkg --print-architecture)
+curl -fsSLo mc "https://github.com/minio/mc/releases/download/${MC_RELEASE}/mc.linux-${ARCH}.${MC_RELEASE}"
+
+# SHA-256 검증
+curl -fsSL "https://github.com/minio/mc/releases/download/${MC_RELEASE}/mc.linux-${ARCH}.${MC_RELEASE}.sha256sum" \
+  | awk '{print $1"  mc"}' | sha256sum -c -
 
 # 실행 권한 부여
 chmod +x mc
@@ -367,11 +376,12 @@ docker rm minio
 
 # docker-compose.yml 파일 생성
 cat > docker-compose.yml << 'EOF'
-version: '3.8'
-
 services:
   minio:
-    image: quay.io/minio/minio:latest
+    build:
+      context: .
+      dockerfile: minio.Dockerfile
+    image: minio-local
     container_name: minio-server
     ports:
       - "9000:9000"
@@ -415,17 +425,17 @@ EOF
 **Step 2: Docker Compose 실행**
 ```bash
 # 서비스 시작
-docker-compose up -d
+docker compose up -d
 
 # 로그 확인
-docker-compose logs -f
+docker compose logs -f
 
 # 실행 중인 컨테이너 확인
-docker-compose ps
+docker compose ps
 
 # 예상 출력:
 # NAME          IMAGE                       STATUS
-# minio-server  quay.io/minio/minio:latest  Up
+# minio-server  minio-local  Up
 # webapp        nginx:alpine                Up
 ```
 
@@ -731,7 +741,7 @@ tree -L 2 . || ls -laR
 ```bash
 # Docker Compose 사용 시
 cd ~/week09
-docker-compose down
+docker compose down
 
 # 개별 컨테이너 중지
 docker stop minio
